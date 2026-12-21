@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Consumo de Água</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Controle de Consumo de Água</h1>
+        <p>Registre e acompanhe seu consumo diário de água para alcançar sua meta de hidratação.</p>
+    </header>
+
+    <main>
+        <section class="meta-diaria">
+            <h2>Meta diária</h2>
+            <label for="qtd-desejada">Defina sua meta de consumo (ml)</label>
+            <input type="number" name="qtd-desejada" id="qtd-desejada" placeholder="Ex.: 2000" min="1" step="1">
+            <button type="submit" id="btn-meta">Salvar meta</button>
+            <p id="mensagem"></p>
+        </section>
+
+
+            <section class="registrar-consumo">
+                <h2>Registrar consumo</h2>
+                <label for="qtd-consumida">Quanto de água você bebeu? (ml)</label>
+                <input type="number" name="qtd-consumida" id="qtd-consumida" placeholder="Ex.: 1000" min="1" step="1">
+                <button type="submit" id="btn-consumo">Adicionar consumo</button>
+                <p id="registrar-consumo"></p>
+            </section>
+
+            <section class="progresso-diario">
+                <h2 class="menor">Total consumido hoje: 0 ml</h2>
+                <p>Faltam 0 ml para atingir sua meta.</p>
+                <div class="barra-progresso">
+                    <div class="preenchimento-progresso">
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="lista-de-registros">
+                <h2>Histórico de consumo</h2>
+            </section>
+
+        <section class="grafico-semanal">
+            <h2>Consumo nos últimos 7 dias</h2>
+            <div class="grafico-barras">
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

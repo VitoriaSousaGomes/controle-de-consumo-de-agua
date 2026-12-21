@@ -1,0 +1,238 @@
+:root {
+    /* Cores principais */
+    --cor-primaria: #167DAB;
+    --cor-primaria-escura: #105B80;
+    --cor-azul-gelo: #DDF4FC;
+
+    /* Fundo e superfícies */
+    --cor-fundo: #F2FAFD;
+    --cor-superficie: #FFFFFF;
+
+    /* Textos */
+    --cor-texto: #203B4A;
+    --cor-texto-secundario: #718894;
+
+    /* Bordas */
+    --cor-borda: #DCE9EF;
+
+    /* Status */
+    --cor-concluida: #D9F4E5;
+    --cor-atencao: #FFF0CC;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(to top, var(--cor-primaria-escura), var(--cor-primaria));
+    text-align: center;
+    color: var(--cor-superficie);
+    padding: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--cor-superficie);
+}
+
+header p {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cor-azul-gelo);
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+section {
+    background-color: var(--cor-superficie);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+section h2 {
+    color: var(--cor-texto);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+h2.menor {
+    margin-bottom: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    margin-top: 10px;
+}
+
+button {
+    background-color: var(--cor-primaria);
+    color: var(--cor-superficie);
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+button:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.btn-excluir {
+    width: 100px;
+    margin-left: 10px;
+}
+
+.progresso-diario {
+    grid-column: 1 /  -1;
+    grid-row: 2;
+}
+
+.lista-de-registros {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+.grafico-semanal {
+    grid-column: 1 / -1;
+    grid-row: 4;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 20px;
+    background-color: var(--cor-azul-gelo);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.preenchimento-progresso {
+    width: 0%;
+    height: 100%;
+    background-color: var(--cor-primaria);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.grafico-barras {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 15px;
+    height: 220px;
+}
+
+.coluna-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+    height: 100%;
+}
+
+.rotulo-dia {
+    width: 35px;
+    flex-shrink: 0;
+}
+
+.barra-dia {
+    width: 70%;
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    background-color: var(--cor-azul-gelo);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.preenchimento-dia {
+    width: 100%;
+    height: 0%;
+    background-color: var(--cor-primaria);
+    border-radius: 10px;
+    transition: height 0.3s ease;
+}
+
+@media (max-width: 768px) {
+
+    header{
+        padding: 10px 50px;
+    }
+
+    header h1{
+        font-size: 1.8rem;
+    }
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+        width: 100%;
+    }
+
+    .meta-diaria,
+    .registrar-consumo,
+    .progresso-diario,
+    .lista-de-registros,
+    .grafico-semanal {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .grafico-barras {
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .barra-dia {
+        width: 80%;
+    }
+
+    section {
+        min-width: 0;
+    }
+}
