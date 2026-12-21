@@ -59,7 +59,16 @@ salvarConsumo.addEventListener("click", function() {
 
 
 function renderizarRegistros() {
-    listaRegistros.textContent = "";
+    const itensRegistros = document.querySelector("#itens-registros");
+    itensRegistros.textContent = "";
+
+    if(registros.length === 0) {
+        let estadoVazio = document.createElement("div");
+        estadoVazio.classList.add("estado-vazio");
+        estadoVazio.textContent = "Ainda não há registro de consumo";
+        itensRegistros.appendChild(estadoVazio);
+        return;
+    }
 
     registros.forEach(function(registro){
         let dataFormatada = registro.data.split("-").reverse().join("-");
@@ -84,7 +93,7 @@ function renderizarRegistros() {
         });
 
         item.appendChild(botao);
-        listaRegistros.appendChild(item);
+        itensRegistros.appendChild(item);
     })
 };
 

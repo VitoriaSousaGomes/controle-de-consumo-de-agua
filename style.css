@@ -120,6 +120,15 @@ button:hover {
     background-color: var(--cor-primaria-escura);
 }
 
+.estado-vazio {
+    background-color: var(--cor-azul-gelo);
+    color: var(--cor-texto-secundario);
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    border: 3px dotted var(--cor-borda);
+}
+
 .btn-excluir {
     width: 100px;
     margin-left: 10px;
