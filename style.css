@@ -36,24 +36,36 @@ body {
 }
 
 header {
-    background: linear-gradient(to top, var(--cor-primaria-escura), var(--cor-primaria));
-    text-align: center;
-    color: var(--cor-superficie);
-    padding: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    background-color: white;
+    color: black;
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 80px;
+    padding: 20px;
+    margin: 10px 20px;
+    border-radius: 15px;
+}
+
+
+header img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 header h1 {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--cor-superficie);
+    color: var(--cor-texto);
 }
 
 header p {
     font-size: 15px;
     font-weight: 400;
-    color: var(--cor-azul-gelo);
+    color: var(--cor-texto-secundario);
     line-height: 1.5;
 }
 
@@ -208,12 +220,24 @@ button:hover {
 
 @media (max-width: 768px) {
 
-    header{
-        padding: 10px 50px;
+    header {
+        padding: 15px;
+        margin: 10px;
+        flex-wrap: nowrap;
     }
 
-    header h1{
-        font-size: 1.8rem;
+    header img {
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+    }
+
+    header h1 {
+        font-size: 1rem;
+    }
+
+    header p {
+        font-size: 11px;
     }
 
     main {
